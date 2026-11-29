@@ -1,0 +1,11 @@
+
+codigo,tecnologia,potencia_mw,for_publicado,mttf_h,mttr_h,manutencao_programada_semanas_ano
+U12,Oil/Steam,12,0.02,2940,60,2
+U20,Oil/CT,20,0.10,450,50,2
+U50,Hydro,50,0.01,1980,20,2
+U76,Coal/Steam,76,0.02,1960,40,3
+U100,Oil/Steam,100,0.04,1200,50,3
+U155,Coal/Steam,155,0.04,960,40,4
+U197,Oil/Steam,197,0.05,950,50,4
+U350,Coal/Steam,350,0.08,1150,100,5
+U400,Nuclear,400,0.12,1100,150,6

@@ -1,0 +1,4 @@
+# Versoes diretas usadas na verificacao em Python 3.13.5 (Linux).
+numpy==2.3.5
+matplotlib==3.10.8
+pytest==9.0.2
