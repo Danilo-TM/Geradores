@@ -1,0 +1,51 @@
+DEMONSTRACAO CRONOLOGICA — PROJETO CONFIABILIDADE
+
+Instalacao: extraia os quatro arquivos do ZIP na raiz de Confiabilidade_Etapa_17.
+Substitua main_teorico.py, scripts/demonstracao_base.py e a documentacao;
+acrescente scripts/galeria_demonstracao.py. O main.py e os dados, modelos,
+testes e resultados oficiais nao sao substituidos.
+
+Com o ambiente virtual ativo, execute na raiz:
+  python main_teorico.py
+As 12 etapas sao executadas como antes. Ao final, abre a galeria HTML local
+no navegador padrao, com figuras PNG individuais e navegacao por assunto.
+
+Para apresentar etapa a etapa:
+  python main_teorico.py --pausar
+Para consultar os resultados existentes sem repetir Monte Carlo ou COPT:
+  python main_teorico.py --somente-graficos
+Este modo le resultados oficiais e, se houver demonstracao completa anterior,
+aproveita as cinco figuras didaticas dela. Caso contrario, aproveita as
+figuras historicas disponiveis, sem repetir os experimentos.
+Para gerar a galeria sem abrir o navegador, acrescente --sem-navegador.
+Para executar apenas a demonstracao anterior: python main_teorico.py --sem-graficos
+(As exportacoes PNG originais dos scripts permanecem.)
+
+Saidas:
+  resultados/demonstracao/<data_hora>/demonstracao.txt
+  resultados/demonstracao/<data_hora>/reproduzidos/
+  resultados/demonstracao/<data_hora>/galeria.html
+  resultados/demonstracao/<data_hora>/figuras/
+No modo rapido, a pasta chama-se graficos_<data_hora>.
+Se a abertura automatica falhar, abra galeria.html manualmente.
+Mantenha a pasta figuras ao lado do HTML para consultar offline.
+
+A galeria reusa os resultados existentes: curva de demanda do RTS-96,
+projecoes e indices com limites; curva sintetica horaria e diaria de Tefe,
+correcao do Norte, pico/media/minimo e capacidade, energia anual, LOLE,
+EENS absoluta e normalizada de catalogo e controle, sintese e desempates.
+O limite de EENS de 5% e aplicado somente a EENS/energia demandada;
+LOLE tem limite academico de 24 h/ano. Escala logaritmica nos indices.
+Nao constitui nova simulacao, novo cenario ou recomendacao operacional.
+
+A demonstracao integral usa copia temporaria e sementes/amostras originais.
+As verificacoes de fontes nao constituem validacao empirica local de Tefe.
+As referencias EPE/ANEEL consultadas online nao foram baixadas novamente.
+A curva e sintetica e a composicao e hipotetica. LOLF/LOLD e a busca de
+capacidade minima sao estudos historicos, nao objetivos finais.
+
+Validacao da versao anterior: 12 etapas, 126 testes, nove CSVs e resumo JSON
+reproduzidos. Nesta atualizacao visual: modo rapido e geracao a partir dos
+resultados reproduzidos previamente testados no Linux, 25 figuras com
+historico completo, 126 testes aprovados. Nao foram repetidas as simulacoes
+longas; abertura automatica do navegador ainda deve ser confirmada no Windows.

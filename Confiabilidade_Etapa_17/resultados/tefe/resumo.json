@@ -1,0 +1,208 @@
+{
+  "ano_base": 2026,
+  "ano_expansao": 2036,
+  "fim_selecao": 2046,
+  "fim_acompanhamento": 2066,
+  "limite_lole_h": 24.0,
+  "limite_eens_fracao": 0.05,
+  "tolerancia_potencia_pct": 10.0,
+  "selecao": {
+    "A": {
+      "codigos": [
+        "ONS05"
+      ],
+      "numero_unidades": 1,
+      "potencia_adicional_mw": 9.13,
+      "avaliacoes_adequadas": 11,
+      "primeiro_ano_inadequado": null
+    },
+    "B": {
+      "codigos": [
+        "ONS01",
+        "ONS01"
+      ],
+      "numero_unidades": 2,
+      "potencia_adicional_mw": 9.6,
+      "avaliacoes_adequadas": 11,
+      "primeiro_ano_inadequado": null
+    },
+    "melhores_A": [
+      {
+        "codigos": [
+          "ONS05"
+        ],
+        "numero_unidades": 1,
+        "potencia_adicional_mw": 9.13,
+        "avaliacoes_adequadas": 11,
+        "primeiro_ano_inadequado": null
+      },
+      {
+        "codigos": [
+          "ONS06"
+        ],
+        "numero_unidades": 1,
+        "potencia_adicional_mw": 9.13,
+        "avaliacoes_adequadas": 11,
+        "primeiro_ano_inadequado": null
+      },
+      {
+        "codigos": [
+          "ONS08"
+        ],
+        "numero_unidades": 1,
+        "potencia_adicional_mw": 9.13,
+        "avaliacoes_adequadas": 11,
+        "primeiro_ano_inadequado": null
+      },
+      {
+        "codigos": [
+          "ONS07"
+        ],
+        "numero_unidades": 1,
+        "potencia_adicional_mw": 9.13,
+        "avaliacoes_adequadas": 7,
+        "primeiro_ano_inadequado": 17
+      }
+    ],
+    "empates_A": [
+      {
+        "codigos": [
+          "ONS05"
+        ],
+        "numero_unidades": 1,
+        "potencia_adicional_mw": 9.13,
+        "avaliacoes_adequadas": 11,
+        "primeiro_ano_inadequado": null
+      },
+      {
+        "codigos": [
+          "ONS06"
+        ],
+        "numero_unidades": 1,
+        "potencia_adicional_mw": 9.13,
+        "avaliacoes_adequadas": 11,
+        "primeiro_ano_inadequado": null
+      },
+      {
+        "codigos": [
+          "ONS08"
+        ],
+        "numero_unidades": 1,
+        "potencia_adicional_mw": 9.13,
+        "avaliacoes_adequadas": 11,
+        "primeiro_ano_inadequado": null
+      }
+    ],
+    "melhores_B": [
+      {
+        "codigos": [
+          "ONS01",
+          "ONS01"
+        ],
+        "numero_unidades": 2,
+        "potencia_adicional_mw": 9.6,
+        "avaliacoes_adequadas": 11,
+        "primeiro_ano_inadequado": null
+      },
+      {
+        "codigos": [
+          "ONS01",
+          "ONS01",
+          "ONS01",
+          "ONS01"
+        ],
+        "numero_unidades": 4,
+        "potencia_adicional_mw": 19.2,
+        "avaliacoes_adequadas": 11,
+        "primeiro_ano_inadequado": null
+      }
+    ],
+    "total_avaliadas": 494,
+    "total_validas": 494,
+    "ano_expansao": 10,
+    "ano_final": 20,
+    "quantidade_unidades_A": 1,
+    "escala_passos_por_mw": 1000,
+    "max_diferenca_potencia_pct": 10.0,
+    "diferenca_potencia_mw": -0.46999999999999886,
+    "diferenca_potencia_pct": -4.8958333333333215
+  },
+  "cenarios": {
+    "Sem expansao": {
+      "primeira_inadequacao": 2036,
+      "censurado": false,
+      "anos_adequados": 10,
+      "unidades": 23,
+      "capacidade_mw": 24.357,
+      "capacidade_esperada_mw": 23.99938764871738,
+      "variancia_mw2": 0.3722840113770779,
+      "estados_copt": 24
+    },
+    "A": {
+      "primeira_inadequacao": 2051,
+      "censurado": false,
+      "anos_adequados": 15,
+      "unidades": 24,
+      "capacidade_mw": 33.487,
+      "capacidade_esperada_mw": 33.04384894482345,
+      "variancia_mw2": 1.145935508064825,
+      "estados_copt": 48
+    },
+    "B": {
+      "primeira_inadequacao": 2057,
+      "censurado": false,
+      "anos_adequados": 21,
+      "unidades": 25,
+      "capacidade_mw": 33.957,
+      "capacidade_esperada_mw": 33.50138536597334,
+      "variancia_mw2": 0.8378927448369576,
+      "estados_copt": 72
+    },
+    "Controle A": {
+      "primeira_inadequacao": 2050,
+      "censurado": false,
+      "anos_adequados": 14,
+      "unidades": 24,
+      "capacidade_mw": 33.957,
+      "capacidade_esperada_mw": 33.50138536597334,
+      "variancia_mw2": 1.3035014782968373,
+      "estados_copt": 48
+    },
+    "Controle B": {
+      "primeira_inadequacao": 2057,
+      "censurado": false,
+      "anos_adequados": 21,
+      "unidades": 25,
+      "capacidade_mw": 33.957,
+      "capacidade_esperada_mw": 33.50138536597334,
+      "variancia_mw2": 0.8378927448369576,
+      "estados_copt": 72
+    }
+  },
+  "empates_A": [
+    {
+      "codigos": "ONS05",
+      "potencia_adicional_mw": 9.13,
+      "escolhido": true,
+      "avaliacoes_adequadas_janela": 11,
+      "primeira_inadequacao": 2051,
+      "censurado": false
+    },
+    {
+      "codigos": "ONS06",
+      "potencia_adicional_mw": 9.13,
+      "escolhido": false,
+      "avaliacoes_adequadas_janela": 11,
+      "primeira_inadequacao": 2058,
+      "censurado": false
+    },
+    {
+      "codigos": "ONS08",
+      "potencia_adicional_mw": 9.13,
+      "escolhido": false,
+      "avaliacoes_adequadas_janela": 11,
+      "primeira_inadequacao": 2058,
+      "censurado": false
+    }
+  ]
+}

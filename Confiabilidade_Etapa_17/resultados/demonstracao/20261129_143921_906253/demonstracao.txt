@@ -1,0 +1,930 @@
+DEMONSTRACAO CRONOLOGICA — CONFIABILIDADE | reproducao dos experimentos existentes
+Sementes e tamanhos amostrais originais; nenhuma nova selecao de premissas.
+Saidas: F:\UFG\Confiabilidade\ultimo trabalho\Confiabilidade_Etapa_17\resultados\demonstracao\20261129_143921_906253
+
+==============================================================================
+01 — Sistema didatico: estados, MC nao sequencial, indices, convergencia e estudos historicos de limite/expansao/sensibilidade
+M01–M03; busca de capacidade minima foi exploratoria, nao objetivo final.
+==============================================================================
+Comando: python -m scripts.demonstracao_base
+=== SISTEMA DE GERAÇÃO ===
+
+Gerador: G1
+Potência: 40.0 MW
+FOR: 10.0%
+Disponibilidade: 90.0%
+
+Gerador: G2
+Potência: 40.0 MW
+FOR: 10.0%
+Disponibilidade: 90.0%
+
+Gerador: G3
+Potência: 20.0 MW
+FOR: 20.0%
+Disponibilidade: 80.0%
+
+=== RESULTADOS ===
+Potência instalada: 100.0 MW
+Potência disponível esperada: 88.0 MW
+
+=== PRIMEIRO SORTEIO ===
+G1: Indisponível
+G2: Indisponível
+G3: Indisponível
+
+Potência disponível sorteada: 0.0 MW
+
+=== DISTRIBUIÇÃO TEÓRICA ===
+  0.0 MW | Probabilidade: 0.20%
+ 20.0 MW | Probabilidade: 0.80%
+ 40.0 MW | Probabilidade: 3.60%
+ 60.0 MW | Probabilidade: 14.40%
+ 80.0 MW | Probabilidade: 16.20%
+100.0 MW | Probabilidade: 64.80%
+
+=== MONTE CARLO ===
+Número de simulações: 100,000
+
+Comparação dos resultados:
+
+Potência    Teórico     Monte Carlo    Erro (p.p.) 
+0.0         0.20%       0.20%          0.003       
+20.0        0.80%       0.74%          0.062       
+40.0        3.60%       3.52%          0.078       
+60.0        14.40%      14.46%         0.055       
+80.0        16.20%      16.26%         0.060       
+100.0       64.80%      64.83%         0.028       
+
+=== VALIDAÇÃO ===
+Potência média teórica: 88.00 MW
+Potência média Monte Carlo: 88.07 MW
+
+=== CURVA DE DEMANDA ===
+Demanda máxima: 82.50 MW
+Demanda mínima: 32.00 MW
+Horas do ano: 8760
+
+=== VALIDAÇÃO DIÁRIA ===
+LOLP: 14.425%
+LOLE: 3.462 h/dia
+EENS: 52.596 MWh/dia
+EDNS: 2.1915 MW
+
+=== ÍNDICES ANUAIS ===
+LOLP: 14.425%
+LOLE: 1263.63 h/ano
+EENS: 19197.54 MWh/ano
+EDNS: 2.1915 MW
+EENS normalizada: 3.58%
+
+=== MONTE CARLO - CONFIABILIDADE ===
+Amostras realizadas: 20,000
+Lotes executados: 4
+Status: CONVERGENCIA ATINGIDA
+
+=== COMPARACAO DOS INDICES ===
+Indicador                      Exato     Monte Carlo      Diferenca
+LOLP                          14.425          14.315          0.110
+LOLE (h/ano)                1263.630        1253.994          9.636
+EENS (MWh/ano)             19197.540       19453.113        255.573
+EDNS (MW)                      2.192           2.221          0.029
+EENS normalizada               3.582           3.629          0.048
+
+=== PRECISAO ESTATISTICA ===
+
+Indicador: LOLE
+Valor estimado: 1253.994
+IC 95%: [1211.473, 1296.515]
+Erro relativo: 3.39%
+Meta de precisao de 5%: ATENDIDA
+
+Indicador: EENS
+Valor estimado: 19453.113
+IC 95%: [18564.711, 20341.515]
+Erro relativo: 4.57%
+Meta de precisao de 5%: ATENDIDA
+
+=== AVALIACAO GLOBAL DE CONFIABILIDADE ===
+EENS normalizada: 3.63%
+LOLE: 1253.99 h/ano
+Resultado: SISTEMA INADEQUADO
+
+=== NOVOS CRITERIOS DE CONFIABILIDADE ===
+Limite EENS: 5.00%
+Limite LOLE: 24.00 h/ano
+
+=== SISTEMA ORIGINAL ===
+EENS normalizada: 3.582%
+LOLE: 1263.63 h/ano
+Status: INADEQUADO
+O sistema precisa de reforco para manter a demanda atual.
+
+=== RESULTADO DA BUSCA ===
+Demanda limite: 22.916 MW
+EENS normalizada: 0.207%
+LOLE: 23.36 h/ano
+
+=== ANALISE DE EXPANSAO ===
+Demanda maxima: 82.50 MW
+Limite LOLE: 24 h/ano
+Limite EENS: 5%
+Objetivo: menor capacidade adicional (MW), com ate 4 unidades identicas.
+Empate em MW: priorizar menor LOLE e depois menor EENS.
+FOR e hipotese de cenario; nao representa escolha livre de equipamento.
+
+Alternativa               LOLE     EENS (%)     Adequado
+1 x 40 MW               134.61       0.3335        False
+1 x 100 MW               63.18       0.1791        False
+2 x 30 MW                32.98       0.0629        False
+2 x 35 MW                15.85       0.0348         True
+3 x 25 MW                 7.39       0.0135         True
+4 x 15 MW                22.95       0.0412         True
+
+=== DIMENSIONAMENTO AUTOMATICO ===
+1 unidade(s): nenhuma solucao encontrada.
+2 unidade(s): 35 MW cada | Total adicional: 70.0 MW | LOLE: 15.85 h/ano
+3 unidade(s): 25 MW cada | Total adicional: 75.0 MW | LOLE: 7.39 h/ano
+4 unidade(s): 15 MW cada | Total adicional: 60.0 MW | LOLE: 22.95 h/ano
+
+=== MENOR CAPACIDADE ADICIONAL (FOR 5%) ===
+Busca restrita: ate 4 unidades iguais; potencias multiplas de 5 MW.
+Quantidade: 4
+Potencia por unidade: 15 MW
+Capacidade adicional: 60.0 MW
+LOLE final: 22.95 h/ano
+EENS normalizada final: 0.0412%
+
+=== ANALISE DE SENSIBILIDADE ===
+     FOR    Unidades    MW adicionais     LOLE (h/ano)      EENS (%)
+    1.0%           1             65.0            21.31        0.0468
+    1.0%           2             60.0            17.90        0.0294
+    1.0%           3             60.0            16.48        0.0269
+    1.0%           4             60.0            16.06        0.0258
+    2.0%           1      Sem solucao
+    2.0%           2             60.0            21.40        0.0369
+    2.0%           3             60.0            18.49        0.0316
+    2.0%           4             60.0            17.62        0.0293
+    5.0%           1      Sem solucao
+    5.0%           2             70.0            15.85        0.0348
+    5.0%           3             75.0             7.39        0.0135
+    5.0%           4             60.0            22.95        0.0412
+   10.0%           1      Sem solucao
+   10.0%           2             90.0            21.57        0.0542
+   10.0%           3             75.0            16.97        0.0339
+   10.0%           4             80.0             9.75        0.0180
+
+Resultados salvos em: resultados\sensibilidade_expansao.csv
+
+=== MENOR CAPACIDADE ADICIONAL NO ESTUDO PARAMETRICO ===
+Comparacao de cenarios de FOR, nao selecao de FOR comercial.
+FOR: 1.0%
+Quantidade: 4
+Potencia unitaria: 15 MW
+Capacidade adicional: 60 MW
+LOLE: 16.06 h/ano
+EENS normalizada: 0.0258%
+[EXECUCAO CONCLUIDA] 01 — Sistema didatico: estados, MC nao sequencial, indices, convergencia e estudos historicos de limite/expansao/sensibilidade
+
+==============================================================================
+02 — Modelo sequencial: MTTF, MTTR, equivalencia de FOR, IC95 e indices cronologicos
+M04 em diante; 400 trajetorias, sistema didatico.
+==============================================================================
+Comando: python -m scripts.validar_sequencial
+
+=== GERADORES SEQUENCIAIS ===
+G1: 40.0 MW | MTTF=450.0 h | MTTR=50.0 h | FOR=10.0%
+G2: 40.0 MW | MTTF=450.0 h | MTTR=50.0 h | FOR=10.0%
+G3: 20.0 MW | MTTF=200.0 h | MTTR=50.0 h | FOR=20.0%
+
+=== VALIDACAO DOS INDICES ===
+LOLE_h: Exato=1263.630 h/ano | Sequencial=1247.765 | IC95=[1222.056, 1273.473]
+EENS_mwh: Exato=19197.540 MWh/ano | Sequencial=18915.936 | IC95=[18397.099, 19434.773]
+
+=== NOVOS INDICES ===
+LOLF: 149.175 eventos/ano
+LOLD: 8.364 h/evento
+
+=== IEEE RTS-96 - UNIDADE U20 ===
+U20_1: 20 MW | MTTF=450 h | MTTR=50 h | FOR=10.0%
+
+Observacao: o caso-base continua sendo o sistema didatico original, nao o RTS-96 completo.
+[EXECUCAO CONCLUIDA] 02 — Modelo sequencial: MTTF, MTTR, equivalencia de FOR, IC95 e indices cronologicos
+
+==============================================================================
+03 — Validacao sequencial RTS-96 reduzido
+Tres unidades U12/U20/U50, 2000 trajetorias.
+==============================================================================
+Comando: python -m scripts.validar_cenario_rts96
+
+=== CENARIO REDUZIDO IEEE RTS-96 ===
+
+=== GERADORES ===
+U12_1: 12.0 MW | MTTF=2940.0 h | MTTR=60.0 h | FOR=2.00%
+U20_1: 20.0 MW | MTTF=450.0 h | MTTR=50.0 h | FOR=10.00%
+U50_1: 50.0 MW | MTTF=1980.0 h | MTTR=20.0 h | FOR=1.00%
+
+=== DEMANDA ===
+Horas: 8760
+Pico: 65.00 MW
+Minimo: 22.02 MW
+Media: 39.95 MW
+
+=== COMPARACAO DOS INDICES ===
+
+LOLE: Exato=73.521 | Sequencial=73.707
+IC95=[71.656, 75.758]
+Referencia dentro do IC: SIM
+
+EENS: Exato=969.544 | Sequencial=965.994
+IC95=[933.750, 998.238]
+Referencia dentro do IC: SIM
+
+=== INDICES CRONOLOGICOS ===
+LOLF: 7.544 inicios por periodo simulado
+LOLD: 9.770 h/evento
+
+Observacao:
+Curva anual de 8760 horas, com o dia adicional obtido pela repeticao das primeiras 24 horas.
+Cenario reduzido com tres unidades RTS-96; nao representa o sistema completo.
+[EXECUCAO CONCLUIDA] 03 — Validacao sequencial RTS-96 reduzido
+
+==============================================================================
+04 — Verificacao do periodo de demanda e amostragem pareada
+8736 x 8760 h; 400/2000 trajetorias; dia adicional repetido.
+==============================================================================
+Comando: python -m scripts.comparar_periodos_rts96
+
+=== COMPARACAO CONTROLADA RTS-96 ===
+
+Periodos comparados:
+Caso A: 8736 horas
+Caso B: 8760 horas
+
+Simulando 2000 pares de trajetorias...
+
+=== 400 TRAJETORIAS PAREADAS ===
+
+LOLE:
+  8736 h: Exato=73.304 | MC=72.566
+  8760 h: Exato=73.521 | MC=72.876
+  Diferenca analitica: +0.217 h
+  Diferenca MC pareada: +0.309 h
+  IC95 da diferenca: [0.104, 0.515]
+
+EENS:
+  8736 h: Exato=966.260 | MC=955.004
+  8760 h: Exato=969.544 | MC=959.181
+  Diferenca analitica: +3.284 MWh
+  Diferenca MC pareada: +4.177 MWh
+  IC95 da diferenca: [1.191, 7.163]
+
+=== 2000 TRAJETORIAS PAREADAS ===
+
+LOLE:
+  8736 h: Exato=73.304 | MC=73.541
+  8760 h: Exato=73.521 | MC=73.735
+  Diferenca analitica: +0.217 h
+  Diferenca MC pareada: +0.193 h
+  IC95 da diferenca: [0.121, 0.265]
+
+EENS:
+  8736 h: Exato=966.260 | MC=971.951
+  8760 h: Exato=969.544 | MC=974.402
+  Diferenca analitica: +3.284 MWh
+  Diferenca MC pareada: +2.451 MWh
+  IC95 da diferenca: [1.434, 3.468]
+
+=== EFEITO DA AMOSTRAGEM ===
+LOLE, 8736 h: 400 traj. = 72.566 | 2000 traj. = 73.541 h
+LOLE, 8760 h: 400 traj. = 72.876 | 2000 traj. = 73.735 h
+EENS, 8736 h: 400 traj. = 955.004 | 2000 traj. = 971.951 MWh
+EENS, 8760 h: 400 traj. = 959.181 | 2000 traj. = 974.402 MWh
+
+=== FREQUENCIA E DURACAO ===
+8736 h: LOLF=7.473 eventos/periodo | LOLD=9.841 h/evento
+8760 h: LOLF=7.499 eventos/periodo | LOLD=9.833 h/evento
+
+=== EXPERIMENTO CONCLUIDO ===
+[EXECUCAO CONCLUIDA] 04 — Verificacao do periodo de demanda e amostragem pareada
+
+==============================================================================
+05 — IEEE RTS-96 completo: COPT e Monte Carlo sequencial
+32 unidades; 1000 trajetorias; referencia NH1, nao medicao empirica.
+==============================================================================
+Comando: python -m scripts.validar_parque_rts96
+
+=== IEEE RTS-96 - PARQUE DE 32 UNIDADES ===
+
+=== SISTEMA ===
+Unidades: 32
+Potencia instalada: 3405.0 MW
+Potencia disponivel media: 3196.37 MW
+
+=== DEMANDA ===
+Horas: 8760
+Pico: 2850.00 MW
+Demanda media: 1751.44 MW
+
+=== RESULTADOS ANALITICOS - COPT ===
+Estados distintos: 3180
+LOLE: 9.406 h/ano
+EENS: 1177.428 MWh/ano
+EENS normalizada: 0.0077%
+
+=== MONTE CARLO SEQUENCIAL ===
+
+Trajetorias simuladas: 1000
+
+LOLE:
+  Analitico: 9.406 h/ano
+  Sequencial: 9.450 h/ano
+  IC95: [8.456, 10.444]
+
+EENS:
+  Analitico: 1177.428 MWh/ano
+  Sequencial: 1204.667 MWh/ano
+  IC95: [1011.251, 1398.084]
+
+=== INDICES CRONOLOGICOS ===
+LOLF: 2.024 eventos/ano
+LOLD: 4.669 h/evento
+
+=== FIM DA AVALIACAO ===
+[EXECUCAO CONCLUIDA] 05 — IEEE RTS-96 completo: COPT e Monte Carlo sequencial
+
+==============================================================================
+06 — Projecao da adequacao sem expansao
+Crescimento ilustrativo de 2% a.a.; identifica primeiro ano inadequado.
+==============================================================================
+Comando: python -m scripts.projetar_adequacao
+
+=== PROJECAO DE ADEQUACAO ===
+
+Crescimento anual: 2.0%
+Horizonte: 10 anos
+Geradores: 32
+
+  Ano     Pico (MW)      LOLE (h)      EENS (%)       Situacao
+    0       2850.00         9.406        0.0077       ADEQUADO
+    1       2907.00        13.473        0.0112       ADEQUADO
+    2       2965.14        19.154        0.0161       ADEQUADO
+    3       3024.44        27.107        0.0231     INADEQUADO
+    4       3084.93        37.730        0.0329     INADEQUADO
+    5       3146.63        52.368        0.0463     INADEQUADO
+    6       3209.56        72.170        0.0649     INADEQUADO
+    7       3273.75        97.698        0.0903     INADEQUADO
+    8       3339.23       131.309        0.1241     INADEQUADO
+    9       3406.01       175.825        0.1693     INADEQUADO
+   10       3474.13       231.135        0.2291     INADEQUADO
+
+=== NECESSIDADE DE EXPANSAO ===
+Primeiro ano inadequado: 3
+Uma expansao devera estar operando no inicio desse ano para evitar a violacao dos criterios.
+
+CSV salvo em: resultados\projecao_adequacao_rts96.csv
+Graficos salvos na pasta resultados.
+
+=== ANALISE CONCLUIDA ===
+[EXECUCAO CONCLUIDA] 06 — Projecao da adequacao sem expansao
+
+==============================================================================
+07 — RTS-96: expansao unica e selecao A/B
+Catalogo de nove tipos; 714 combinacoes; mesma configuracao durante acompanhamento.
+==============================================================================
+Comando: python -m scripts.comparar_expansoes_rts96
+
+=== PLANEJAMENTO DE EXPANSAO RTS-96 ===
+
+Geradores originais: 32
+Demanda inicial de pico: 2850.00 MW
+Crescimento anual: 2.00%
+
+Primeiro ano inadequado: 3
+Os novos geradores entram em operacao no inicio desse ano.
+
+=== BUSCA COMBINATORIA ===
+Combinacoes avaliadas: 714
+Combinacoes adequadas na entrada: 712
+
+=== HORIZONTES DA ANALISE ===
+Selecao das alternativas: ano 3 ao ano 13
+Acompanhamento maximo: ano 3 ao ano 23
+
+=== ALTERNATIVA A - GERACAO CONCENTRADA ===
+Unidades: 2xU350
+Numero de unidades adicionais: 2
+Capacidade adicional: 700.0 MW
+Primeira inadequacao no horizonte de selecao: ano 13
+
+=== ALTERNATIVA B - MAIOR HORIZONTE / GERACAO DISTRIBUIDA ===
+Unidades: 1xU100 + 1xU155 + 2xU197
+Numero de unidades adicionais: 4
+Capacidade adicional: 649.0 MW
+Adequada ate o ano 13 (fim do horizonte de selecao).
+
+=== COMPARABILIDADE DAS EXPANSOES ===
+Potencia adicional A: 700.0 MW
+Potencia adicional B: 649.0 MW
+Diferenca absoluta: 51.0 MW
+Diferenca relativa (A em relacao a B): +7.86%
+
+Observacao: as alternativas utilizam parametros do catalogo RTS-96. Diferencas de FOR e potencia total tambem influenciam a comparacao.
+
+=== PARQUES EXPANDIDOS ===
+Parque A: 34 geradores | 4105.0 MW
+Parque B: 36 geradores | 4054.0 MW
+
+=== COMPARACAO ANUAL ===
+ Ano   LOLE original      LOLE A      LOLE B    EENS A (%)    EENS B (%)      Sit. A      Sit. B
+   3          27.107       0.530       0.240        0.0004        0.0001          OK          OK
+   4          37.730       0.807       0.400        0.0006        0.0002          OK          OK
+   5          52.368       1.238       0.654        0.0009        0.0004          OK          OK
+   6          72.170       1.874       1.055        0.0014        0.0007          OK          OK
+   7          97.698       2.783       1.709        0.0021        0.0011          OK          OK
+   8         131.309       4.192       2.731        0.0032        0.0018          OK          OK
+   9         175.825       6.237       4.245        0.0048        0.0029          OK          OK
+  10         231.135       9.120       6.633        0.0071        0.0046          OK          OK
+  11         299.736      13.362      10.167        0.0105        0.0072          OK          OK
+  12         388.588      19.483      15.276        0.0155        0.0111          OK          OK
+  13         494.002      27.735      23.080        0.0227        0.0170  INADEQUADO          OK
+  14         615.941      39.865      34.156        0.0329        0.0258  INADEQUADO  INADEQUADO
+
+=== RESULTADO FINAL DA ADEQUACAO ===
+A - GERACAO CONCENTRADA: primeira inadequacao no ano 13.
+B - GERACAO DISTRIBUIDA: primeira inadequacao no ano 14.
+
+A comparacao foi encerrada no ano 14, quando B apresentou sua primeira inadequacao.
+
+CSV salvo em: resultados\comparacao_expansoes_rts96.csv
+Graficos comparativos salvos.
+
+=== PLANEJAMENTO CONCLUIDO ===
+Uma unica expansao foi realizada em cada alternativa.
+As configuracoes A e B permaneceram inalteradas durante o acompanhamento.
+[EXECUCAO CONCLUIDA] 07 — RTS-96: expansao unica e selecao A/B
+
+==============================================================================
+08 — RTS-96: experimento controlado de granularidade
+649 MW adicionais, FOR 5% em ambas; comparacao de 2 e 4 unidades.
+==============================================================================
+Comando: python -m scripts.comparar_distribuicao_potencia
+
+=== COMPARACAO CONTROLADA DA DISTRIBUICAO DE POTENCIA ===
+
+=== CONFIGURACOES ===
+A: 2 unidades, 649 MW adicionais
+B: 4 unidades, 649 MW adicionais
+FOR por unidade: 5%
+
+=== VARIANCIA DA CAPACIDADE ADICIONAL ===
+A: 10003.548 MW²
+B: 5001.797 MW²
+
+=== EVOLUCAO DOS INDICES ===
+  Ano      LOLE A      LOLE B        EENS A        EENS B      Sit. A      Sit. B
+    3       0.413       0.241        46.064        23.959          OK          OK
+    4       0.654       0.403        74.515        41.289          OK          OK
+    5       1.021       0.664       120.119        70.649          OK          OK
+    6       1.570       1.068       192.098       119.068          OK          OK
+    7       2.419       1.728       304.818       198.476          OK          OK
+    8       3.733       2.766       481.626       328.814          OK          OK
+    9       5.630       4.299       755.780       537.260          OK          OK
+   10       8.488       6.703      1175.996       866.824          OK          OK
+   11      12.673      10.325      1819.370      1388.426          OK          OK
+   12      18.551      15.460      2786.816      2192.353          OK          OK
+   13      27.188      23.329      4227.631      3421.649  INADEQUADO          OK
+   14      39.430      34.644      6367.897      5294.715  INADEQUADO  INADEQUADO
+
+=== HORIZONTE DE ADEQUACAO ===
+Concentrada: primeira inadequacao no ano 13
+Distribuida: primeira inadequacao no ano 14
+
+CSV salvo em: resultados\comparacao_distribuicao_potencia.csv
+[EXECUCAO CONCLUIDA] 08 — RTS-96: experimento controlado de granularidade
+
+==============================================================================
+09 — Dados ONS, catalogos e modelagem documental de Tefe
+Confirmacao de integridade, cruzamento, estimacao, parque e curva; nao validacao empirica da confiabilidade local.
+==============================================================================
+Comando: python main_teorico.py --auditar-dados
+--- Integridade e proveniencia dos seis recursos originais ---
+[OK] CAPACIDADE_GERACAO.csv | SHA-256 | extracao 2026-11-28
+    9306514157c156cec84cee00fa2f22f70c73c141e1713e7a5b377a88f9e3c10d | https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/capacidade-geracao/CAPACIDADE_GERACAO.csv
+[OK] DicionarioDados_Capacidade_Instalada_Geracao.pdf | SHA-256 | extracao 2026-11-28
+    2f327d123f18a9fa76dedda048511206efd4a6b3ab8ec691e97f3365251f72d2 | https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/capacidade-geracao/DicionarioDados_Capacidade_Instalada_Geracao.pdf
+[OK] IND_DISPONIBILIDADE_FCGERACAO_UGE_ANUAL.csv | SHA-256 | extracao 2026-11-28
+    16ed51eccb408a245417e8862e50f67baf5c3d94af5c3eb8b480e2bd42d2aa2b | https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ind_disponibilidade_fgeracao_uge_an/IND_DISPONIBILIDADE_FCGERACAO_UGE_ANUAL.csv
+[OK] DicionarioDados_Ind_Disponibilidade_FuncaoGeracao_UGE_Anual.pdf | SHA-256 | extracao 2026-11-28
+    344bf26d186b570cf2715f4389cc0928d184d58ff02fa7b72e299a1716b4bcdb | https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ind_disponibilidade_fgeracao_uge_an/DicionarioDados_Ind_Disponibilidade_FuncaoGeracao_UGE_Anual.pdf
+[OK] CURVA_CARGA_2023.csv | SHA-256 | extracao 2026-11-28
+    3a7e07005bd991ade3cccf402b21737564713230f777e1bcda06b9c6e9a78096 | https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/curva-carga-ho/CURVA_CARGA_2023.csv
+[OK] DicionarioDados_CurvaCarga.pdf | SHA-256 | extracao 2026-11-28
+    ba0fb840656b8cd04ab630a30f9f2aa56ebc3733b2767e8a50aee4d82fd0aac5 | https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/curva-carga-ho/DicionarioDados_CurvaCarga.pdf
+Capacidade: 5844 registros; indicadores: 16060 registros; anos 2011–2026
+[OK] Chaves cadastrais e anuais unicas
+CEG Tefe nos dados ONS: 0 registros cadastrais; 0 registros anuais
+
+--- Catalogo inicial (10–50 MW): arquivo historico, nao usado em Tefe ---
+Codigo |     MW |   MTTF h | MTTR h
+-------+--------+----------+-------
+ ONS01 | 11.620 |  4590.23 | 168.83
+ ONS02 | 16.575 |   451.21 |  13.16
+ ONS03 | 20.500 |   228.34 |  83.65
+ ONS04 | 22.340 | 15820.40 | 261.37
+ ONS05 | 26.533 |  4995.47 |   2.75
+ ONS06 | 27.043 |  5380.14 |   2.54
+ ONS07 | 32.240 |  3238.29 |  17.61
+ ONS08 | 34.900 | 16994.63 |   9.28
+ ONS09 | 39.680 |  3817.59 |  15.90
+ ONS10 | 43.650 |  5062.16 |  17.23
+
+--- Catalogo revisado (1–10 MW): cruzamento e estimacao ---
+Auditoria: 17 referencias examinadas no arquivo; 76 registros anuais selecionados.
+[OK] Historico selecionado sem duplicatas; indicadores e exposicoes conferidos com CSV bruto
+[OK] Oito referencias; potencias e MTTF/MTTR reconstituem o catalogo
+N=round(H*FDFF); Td=H*DISPF/100; Tf=H*INDISPFF/100; MTTF=sum(Td)/sum(N); MTTR=sum(Tf)/sum(N).
+Codigo |        Usina |          UG |  Cadastro |   Periodo |    MW | Falhas |     Td h |    Tf h |  MTTF h | MTTR h |     FOR
+-------+--------------+-------------+-----------+-----------+-------+--------+----------+---------+---------+--------+--------
+ ONS01 |  TERMOMANAUS |  PEUTM-0UG7 | historica | 2016-2023 | 4.800 |     23 | 64135.29 |  661.48 | 2788.49 |  28.76 | 1.0209%
+ ONS02 |  TERMOMANAUS |  PEUTM-0UG1 | historica | 2016-2023 | 6.240 |     33 | 64883.62 |  756.14 | 1966.17 |  22.91 | 1.1520%
+ ONS03 | POTIGUAR III | RNUPT-0UG10 |     ativa | 2016-2025 | 7.470 |     14 | 60900.12 |   93.07 | 4350.01 |   6.65 | 0.1526%
+ ONS04 | POTIGUAR III |  RNUPT-0UG8 |     ativa | 2016-2025 | 7.470 |     21 | 58310.36 | 2764.44 | 2776.68 | 131.64 | 4.5263%
+ ONS05 | POTIGUAR III |  RNUPT-0UG1 |     ativa | 2016-2025 | 9.130 |     15 | 60478.37 |  571.98 | 4031.89 |  38.13 | 0.9369%
+ ONS06 | POTIGUAR III |  RNUPT-0UG6 |     ativa | 2016-2025 | 9.130 |     16 | 60878.82 |   79.24 | 3804.93 |   4.95 | 0.1300%
+ ONS07 | POTIGUAR III |  RNUPT-0UG7 |     ativa | 2016-2025 | 9.130 |     19 | 58328.04 | 2710.49 | 3069.90 | 142.66 | 4.4406%
+ ONS08 | POTIGUAR III |  RNUPT-0UG9 |     ativa | 2016-2025 | 9.130 |     13 | 60945.80 |   54.69 | 4688.14 |   4.21 | 0.0897%
+Maior erro anual |Tf - N*DMDFF|: 0.008752 h
+Tempos equivalentes sem manutencao programada; nao sao tempos fisicos medidos em Tefe.
+
+--- Documentacao de Tefe ---
+CAPACIDADE_GERACAO.csv | consulta 2026-11-28 | https://dados.ons.org.br/dataset/capacidade-geracao
+IND_DISPONIBILIDADE_FCGERACAO_UGE_ANUAL.csv | consulta 2026-11-28 | https://dados.ons.org.br/dataset/ind_disponibilidade_fgeracao_uge_anual
+DicionarioDados_Capacidade_Instalada_Geracao.pdf | consulta 2026-11-28 | https://dados.ons.org.br/dataset/capacidade-geracao
+DicionarioDados_Ind_Disponibilidade_FuncaoGeracao_UGE_Anual.pdf | consulta 2026-11-28 | https://dados.ons.org.br/dataset/ind_disponibilidade_fgeracao_uge_anual
+EPE Ciclo 2025 p.12,56 | consulta 2026-11-28 | https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-942/Caderno_Planejamento%20SISOL_2025_FINAL.pdf
+PEN SISOL 2026 p.17 | consulta 2026-11-28 | https://www.ons.org.br/AcervoDigitalDocumentosEPublicacoes/RT-ONS%20DPL%200437-2025%20-%20PEN%20SISOL%202026.pdf
+ANEEL Nota Técnica 212/2020 p.11 | consulta 2026-11-28 | https://www2.aneel.gov.br/cedoc/ndsp20202619.pdf
+ANEEL despacho 2575/2019 | consulta 2026-11-28 | https://www2.aneel.gov.br/cedoc/dsp20192575.pdf
+ANEEL despacho 729/2020 | consulta 2026-11-28 | https://www2.aneel.gov.br/cedoc/dsp2020729ti.pdf
+ONS Submódulo 9.2 revisão 2020.12 | consulta 2026-11-28 | https://ecmservice.ons.org.br/ecmprsite/ecmfragmentsdocuments/Subm%C3%B3dulo%209.2-IN_2020.12.pdf
+Relatorios consultados online: referencias registradas, nao revalidados nesta execucao.
+ANEEL historico: 28 unidades, 29.652 MW. EPE ciclo 2025: 23 unidades equivalentes, 24.357 MW.
+23 unidades e distribuicao 8+8+7: hipotese; situacao individual atual nao confirmada.
+Modelo | Qtd | Analogos ONS | MW/UG | Falhas |  MTTF h | MTTR h |     FOR
+-------+-----+--------------+-------+--------+---------+--------+--------
+    T1 |   8 |        ONS01 | 1.059 |     23 | 2788.49 |  28.76 | 1.0209%
+    T2 |   8 |        ONS02 | 1.059 |     33 | 1966.17 |  22.91 | 1.1520%
+    T3 |   7 |  ONS03+ONS04 | 1.059 |     35 | 3406.01 |  81.64 | 2.3409%
+[OK] Parque heterogeneo, capacidade e massa de probabilidade COPT
+2^23 estados binarios agregados em 24 capacidades; escala 1000 passos/MW.
+
+--- Curva regional de carga e calibracao ---
+[OK] 8760 horas originais Norte correspondem ao CSV bruto
+[OK] Imputacao semanal e calibracao base verificadas pelo carregador
+               Hora | Original MW |  -7 dias |  +7 dias | Corrigida MW
+--------------------+-------------+----------+----------+-------------
+2023-08-15 08:00:00 |    4538.276 | 7306.889 | 7454.395 |     7380.642
+2023-08-15 09:00:00 |    1364.251 | 7625.152 | 7761.486 |     7693.319
+2023-08-15 10:00:00 |    2062.735 | 7795.486 | 7868.413 |     7831.949
+2023-08-15 11:00:00 |    2770.375 | 7785.623 | 7987.208 |     7886.415
+2023-08-15 12:00:00 |    4250.640 | 7808.076 | 7878.290 |     7843.183
+2023-08-15 13:00:00 |    5440.447 | 8156.202 | 8257.410 |     8206.806
+2023-08-15 14:00:00 |    6676.455 | 8406.781 | 8535.016 |     8470.898
+Perfil Norte 2023 inspirado no estudo IAEE; nao e a serie dos autores nem curva medida local. D=a*x+b; pico e energia calibrados a cada ano.
+ Ano |               Origem | Pico MW | Energia MWh | Min MW |     FC |           a |       b MW
+-----+----------------------+---------+-------------+--------+--------+-------------+-----------
+2026 |       EPE ciclo 2025 |  21.633 |   129770.00 |  6.992 | 68.48% | 0.003593924 | -10.858767
+2027 |       EPE ciclo 2025 |  21.906 |   131673.00 |  7.145 | 68.62% | 0.003623313 | -10.851466
+2028 |       EPE ciclo 2025 |  22.235 |   133973.00 |  7.331 | 68.78% | 0.003658331 | -10.839056
+2029 |       EPE ciclo 2025 |  22.573 |   136347.00 |  7.525 | 68.95% | 0.003693641 | -10.820278
+2030 |       EPE ciclo 2025 |  22.912 |   138726.00 |  7.720 | 69.12% | 0.003729176 | -10.802545
+2031 | Extrapolacao propria |  23.243 |   141059.96 |  7.912 | 69.28% | 0.003763413 | -10.780681
+2032 | Extrapolacao propria |  23.580 |   143433.19 |  8.108 | 69.44% | 0.003797814 | -10.755503
+2033 | Extrapolacao propria |  23.921 |   145846.34 |  8.308 | 69.60% | 0.003832376 | -10.726914
+2034 | Extrapolacao propria |  24.267 |   148300.09 |  8.512 | 69.76% | 0.003867095 | -10.694813
+2035 | Extrapolacao propria |  24.618 |   150795.13 |  8.721 | 69.93% | 0.003901967 | -10.659098
+2036 | Extrapolacao propria |  24.974 |   153332.14 |  8.935 | 70.09% | 0.003936989 | -10.619662
+2037 | Extrapolacao propria |  25.335 |   155911.84 |  9.153 | 70.25% | 0.003972158 | -10.576399
+2038 | Extrapolacao propria |  25.701 |   158534.94 |  9.375 | 70.42% | 0.004007469 | -10.529198
+2039 | Extrapolacao propria |  26.073 |   161202.17 |  9.603 | 70.58% | 0.004042918 | -10.477947
+2040 | Extrapolacao propria |  26.450 |   163914.27 |  9.835 | 70.74% | 0.004078502 | -10.422530
+2041 | Extrapolacao propria |  26.833 |   166672.00 | 10.072 | 70.91% | 0.004114214 | -10.362829
+2042 | Extrapolacao propria |  27.221 |   169476.13 | 10.314 | 71.07% | 0.004150052 | -10.298724
+2043 | Extrapolacao propria |  27.615 |   172327.44 | 10.561 | 71.24% | 0.004186010 | -10.230092
+2044 | Extrapolacao propria |  28.014 |   175226.72 | 10.814 | 71.40% | 0.004222083 | -10.156806
+2045 | Extrapolacao propria |  28.419 |   178174.77 | 11.071 | 71.57% | 0.004258266 | -10.078738
+2046 | Extrapolacao propria |  28.830 |   181172.43 | 11.335 | 71.74% | 0.004294553 |  -9.995755
+2047 | Extrapolacao propria |  29.247 |   184220.51 | 11.603 | 71.90% | 0.004330940 |  -9.907724
+2048 | Extrapolacao propria |  29.670 |   187319.88 | 11.878 | 72.07% | 0.004367420 |  -9.814506
+2049 | Extrapolacao propria |  30.099 |   190471.40 | 12.158 | 72.24% | 0.004403988 |  -9.715960
+2050 | Extrapolacao propria |  30.535 |   193675.94 | 12.444 | 72.41% | 0.004440637 |  -9.611943
+2051 | Extrapolacao propria |  30.976 |   196934.39 | 12.736 | 72.57% | 0.004477361 |  -9.502307
+2052 | Extrapolacao propria |  31.424 |   200247.66 | 13.034 | 72.74% | 0.004514154 |  -9.386901
+2053 | Extrapolacao propria |  31.879 |   203616.67 | 13.339 | 72.91% | 0.004551008 |  -9.265573
+2054 | Extrapolacao propria |  32.340 |   207042.37 | 13.649 | 73.08% | 0.004587916 |  -9.138164
+2055 | Extrapolacao propria |  32.808 |   210525.70 | 13.967 | 73.25% | 0.004624872 |  -9.004514
+2056 | Extrapolacao propria |  33.282 |   214067.63 | 14.290 | 73.42% | 0.004661868 |  -8.864459
+2057 | Extrapolacao propria |  33.764 |   217669.15 | 14.621 | 73.59% | 0.004698896 |  -8.717830
+2058 | Extrapolacao propria |  34.252 |   221331.27 | 14.958 | 73.77% | 0.004735948 |  -8.564457
+2059 | Extrapolacao propria |  34.747 |   225055.00 | 15.303 | 73.94% | 0.004773016 |  -8.404163
+2060 | Extrapolacao propria |  35.250 |   228841.38 | 15.654 | 74.11% | 0.004810092 |  -8.236770
+2061 | Extrapolacao propria |  35.760 |   232691.46 | 16.013 | 74.28% | 0.004847165 |  -8.062095
+2062 | Extrapolacao propria |  36.277 |   236606.32 | 16.379 | 74.45% | 0.004884229 |  -7.879950
+2063 | Extrapolacao propria |  36.802 |   240587.04 | 16.753 | 74.63% | 0.004921272 |  -7.690144
+2064 | Extrapolacao propria |  37.334 |   244634.73 | 17.135 | 74.80% | 0.004958286 |  -7.492482
+2065 | Extrapolacao propria |  37.874 |   248750.53 | 17.524 | 74.98% | 0.004995260 |  -7.286764
+2066 | Extrapolacao propria |  38.422 |   252935.56 | 17.921 | 75.15% | 0.005032185 |  -7.072786
+[OK] Pico e energia de todas as curvas anuais conferidos
+2026–2030: EPE. 2031–2066: extrapolacao propria. Ano padrao 8760 h.
+[EXECUCAO CONCLUIDA] 09 — Dados ONS, catalogos e modelagem documental de Tefe
+
+==============================================================================
+10 — Tefe: simulacao de adequacao, expansao e controle
+Janela original, acompanhamento ate 2066; sem novos cenarios.
+==============================================================================
+Comando: python -m scripts.estudar_tefe
+=== TEFE — ESTUDO DE ADEQUACAO ===
+Ano de expansao: 2036 | Janela de selecao ate: 2046
+Combinacoes: 494 | Adequadas na entrada: 494
+A : ('ONS05',) | MW adicionais: 9.13
+B : ('ONS01', 'ONS01') | MW adicionais: 9.6
+Sem expansao | primeira inadequacao: 2036 | anos adequados: 10
+A | primeira inadequacao: 2051 | anos adequados: 15
+B | primeira inadequacao: 2057 | anos adequados: 21
+Controle A | primeira inadequacao: 2050 | anos adequados: 14
+Controle B | primeira inadequacao: 2057 | anos adequados: 21
+Resultados: resultados/tefe/
+[EXECUCAO CONCLUIDA] 10 — Tefe: simulacao de adequacao, expansao e controle
+
+==============================================================================
+11 — Consolidacao de todos os resultados e auditoria dos empates
+Tabelas dos resultados existentes, com indices anuais e limites.
+==============================================================================
+Comando: python main_teorico.py --consolidar
+--- Composicao, momentos e horizonte ---
+     Cenario | UG |     MW | E[C] MW |  Var MW2 | Estados | Inadequacao | Anos adequados
+-------------+----+--------+---------+----------+---------+-------------+---------------
+Sem expansao | 23 | 24.357 |  23.999 | 0.372284 |      24 |        2036 |             10
+           A | 24 | 33.487 |  33.044 | 1.145936 |      48 |        2051 |             15
+           B | 25 | 33.957 |  33.501 | 0.837893 |      72 |        2057 |             21
+  Controle A | 24 | 33.957 |  33.501 | 1.303501 |      48 |        2050 |             14
+  Controle B | 25 | 33.957 |  33.501 | 0.837893 |      72 |        2057 |             21
+
+--- Indices anuais completos de Tefe ---
+
+Sem expansao
+ Ano | Pico MW |       LOLP |      LOLE h |    EDNS MW |     EENS MWh | EENS norm. | Adequado
+-----+---------+------------+-------------+------------+--------------+------------+---------
+2026 |  21.633 |  0.000640% |    0.056031 | 0.00000196 |     0.017159 |  0.000013% |     True
+2027 |  21.906 |  0.000958% |    0.083946 | 0.00000405 |     0.035489 |  0.000027% |     True
+2028 |  22.235 |  0.001854% |    0.162409 | 0.00000842 |     0.073756 |  0.000055% |     True
+2029 |  22.573 |  0.004202% |    0.368128 | 0.00001893 |     0.165862 |  0.000122% |     True
+2030 |  22.912 |  0.010376% |    0.908951 | 0.00004428 |     0.387923 |  0.000280% |     True
+2031 |  23.243 |  0.018044% |    1.580633 | 0.00008854 |     0.775586 |  0.000550% |     True
+2032 |  23.580 |  0.037496% |    3.284668 | 0.00017883 |     1.566591 |  0.001092% |     True
+2033 |  23.921 |  0.080683% |    7.067816 | 0.00037181 |     3.257027 |  0.002233% |     True
+2034 |  24.267 |  0.131593% |   11.527539 | 0.00072113 |     6.317093 |  0.004260% |     True
+2035 |  24.618 |  0.250625% |   21.954766 | 0.00134882 |    11.815667 |  0.007836% |     True
+2036 |  24.974 |  0.458701% |   40.182210 | 0.00254044 |    22.254264 |  0.014514% |    False
+2037 |  25.335 |  0.709318% |   62.136250 | 0.00456913 |    40.025608 |  0.025672% |    False
+2038 |  25.701 |  1.191790% |  104.400837 | 0.00778907 |    68.232249 |  0.043039% |    False
+2039 |  26.073 |  1.826922% |  160.038378 | 0.01302564 |   114.104635 |  0.070784% |    False
+2040 |  26.450 |  2.582063% |  226.188679 | 0.02088452 |   182.948362 |  0.111612% |    False
+2041 |  26.833 |  3.633737% |  318.315392 | 0.03204514 |   280.715389 |  0.168424% |    False
+2042 |  27.221 |  4.808409% |  421.216653 | 0.04739360 |   415.167896 |  0.244971% |    False
+2043 |  27.615 |  6.470668% |  566.830526 | 0.06803138 |   595.954908 |  0.345827% |    False
+2044 |  28.014 |  8.499123% |  744.523139 | 0.09588219 |   839.927987 |  0.479338% |    False
+2045 |  28.419 | 10.646019% |  932.591298 | 0.13173348 |  1153.985319 |  0.647670% |    False
+2046 |  28.830 | 13.112419% | 1148.647927 | 0.17672785 |  1548.135960 |  0.854510% |    False
+2047 |  29.247 | 16.182450% | 1417.582633 | 0.23299075 |  2040.998970 |  1.107911% |    False
+2048 |  29.670 | 19.628747% | 1719.478266 | 0.30234282 |  2648.523116 |  1.413904% |    False
+2049 |  30.099 | 23.435959% | 2052.990042 | 0.38648617 |  3385.618825 |  1.777495% |    False
+2050 |  30.535 | 27.663811% | 2423.349846 | 0.48785627 |  4273.620935 |  2.206583% |    False
+2051 |  30.976 | 32.099673% | 2811.931387 | 0.60701116 |  5317.417753 |  2.700096% |    False
+2052 |  31.424 | 36.875112% | 3230.259797 | 0.74635538 |  6538.073170 |  3.264994% |    False
+2053 |  31.879 | 41.929971% | 3673.065475 | 0.90757418 |  7950.349816 |  3.904567% |    False
+2054 |  32.340 | 46.980969% | 4115.532874 | 1.09125806 |  9559.420590 |  4.617133% |    False
+2055 |  32.808 | 52.100650% | 4564.016904 | 1.29836352 | 11373.664399 |  5.402507% |    False
+2056 |  33.282 | 56.976908% | 4991.177150 | 1.52904097 | 13394.398890 |  6.257087% |    False
+2057 |  33.764 | 61.555099% | 5392.226715 | 1.78244457 | 15614.214422 |  7.173370% |    False
+2058 |  34.252 | 65.800223% | 5764.099494 | 2.05836097 | 18031.242104 |  8.146721% |    False
+2059 |  34.747 | 69.910870% | 6124.192225 | 2.35624511 | 20640.707184 |  9.171406% |    False
+2060 |  35.250 | 73.980686% | 6480.708127 | 2.67600464 | 23441.800616 | 10.243690% |    False
+2061 |  35.760 | 77.296047% | 6771.133747 | 3.01634309 | 26423.165510 | 11.355451% |    False
+2062 |  36.277 | 81.051923% | 7100.148475 | 3.37747346 | 29586.667540 | 12.504597% |    False
+2063 |  36.802 | 84.160403% | 7372.451303 | 3.75958837 | 32933.994162 | 13.689014% |    False
+2064 |  37.334 | 87.044849% | 7625.128770 | 4.16115524 | 36451.719935 | 14.900468% |    False
+2065 |  37.874 | 89.423371% | 7833.487324 | 4.58116019 | 40130.963244 | 16.133016% |    False
+2066 |  38.422 | 91.656277% | 8029.089894 | 5.01849234 | 43961.992896 | 17.380708% |    False
+
+A
+ Ano | Pico MW |       LOLP |      LOLE h |    EDNS MW |    EENS MWh | EENS norm. | Adequado
+-----+---------+------------+-------------+------------+-------------+------------+---------
+2026 |  21.633 |  0.000640% |    0.056031 | 0.00000196 |    0.017159 |  0.000013% |     True
+2027 |  21.906 |  0.000958% |    0.083946 | 0.00000405 |    0.035489 |  0.000027% |     True
+2028 |  22.235 |  0.001854% |    0.162409 | 0.00000842 |    0.073756 |  0.000055% |     True
+2029 |  22.573 |  0.004202% |    0.368128 | 0.00001893 |    0.165862 |  0.000122% |     True
+2030 |  22.912 |  0.010376% |    0.908951 | 0.00004428 |    0.387923 |  0.000280% |     True
+2031 |  23.243 |  0.018044% |    1.580633 | 0.00008854 |    0.775586 |  0.000550% |     True
+2032 |  23.580 |  0.037496% |    3.284668 | 0.00017883 |    1.566591 |  0.001092% |     True
+2033 |  23.921 |  0.080683% |    7.067816 | 0.00037181 |    3.257027 |  0.002233% |     True
+2034 |  24.267 |  0.131593% |   11.527539 | 0.00072113 |    6.317093 |  0.004260% |     True
+2035 |  24.618 |  0.250625% |   21.954766 | 0.00134882 |   11.815667 |  0.007836% |     True
+2036 |  24.974 |  0.004298% |    0.376466 | 0.00002380 |    0.208500 |  0.000136% |     True
+2037 |  25.335 |  0.006646% |    0.582153 | 0.00004281 |    0.374999 |  0.000241% |     True
+2038 |  25.701 |  0.011166% |    0.978128 | 0.00007298 |    0.639266 |  0.000403% |     True
+2039 |  26.073 |  0.017116% |    1.499395 | 0.00012204 |    1.069043 |  0.000663% |     True
+2040 |  26.450 |  0.024191% |    2.119155 | 0.00019567 |    1.714038 |  0.001046% |     True
+2041 |  26.833 |  0.034044% |    2.982288 | 0.00030023 |    2.630014 |  0.001578% |     True
+2042 |  27.221 |  0.045050% |    3.946368 | 0.00044403 |    3.889696 |  0.002295% |     True
+2043 |  27.615 |  0.060624% |    5.310623 | 0.00063738 |    5.583485 |  0.003240% |     True
+2044 |  28.014 |  0.079628% |    6.975426 | 0.00089832 |    7.869265 |  0.004491% |     True
+2045 |  28.419 |  0.099743% |    8.737462 | 0.00123421 |   10.811669 |  0.006068% |     True
+2046 |  28.830 |  0.122852% |   10.761802 | 0.00165576 |   14.504492 |  0.008006% |     True
+2047 |  29.247 |  0.151617% |   13.281642 | 0.00218290 |   19.122214 |  0.010380% |     True
+2048 |  29.670 |  0.183918% |   16.111188 | 0.00283270 |   24.814450 |  0.013247% |     True
+2049 |  30.099 |  0.219624% |   19.239047 | 0.00362119 |   31.721616 |  0.016654% |     True
+2050 |  30.535 |  0.259341% |   22.718291 | 0.00457136 |   40.045141 |  0.020676% |     True
+2051 |  30.976 |  0.301272% |   26.391436 | 0.00568914 |   49.836901 |  0.025306% |    False
+2052 |  31.424 |  0.347115% |   30.407241 | 0.00699872 |   61.308764 |  0.030616% |    False
+2053 |  31.879 |  0.397388% |   34.811152 | 0.00852053 |   74.639882 |  0.036657% |    False
+2054 |  32.340 |  0.450471% |   39.461230 | 0.01027526 |   90.011299 |  0.043475% |    False
+2055 |  32.808 |  0.512741% |   44.916134 | 0.01229825 |  107.732680 |  0.051173% |    False
+2056 |  33.282 |  0.605518% |   53.043361 | 0.01468813 |  128.668007 |  0.060106% |    False
+2057 |  33.764 |  0.720064% |   63.077608 | 0.01756974 |  153.910932 |  0.070709% |    False
+2058 |  34.252 |  0.965505% |   84.578246 | 0.02129573 |  186.550615 |  0.084286% |    False
+2059 |  34.747 |  1.294740% |  113.419258 | 0.02644609 |  231.667721 |  0.102938% |    False
+2060 |  35.250 |  1.855242% |  162.519214 | 0.03371562 |  295.348813 |  0.129063% |    False
+2061 |  35.760 |  2.647012% |  231.878277 | 0.04454129 |  390.181695 |  0.167682% |    False
+2062 |  36.277 |  3.648916% |  319.645078 | 0.05974885 |  523.399957 |  0.221211% |    False
+2063 |  36.802 |  4.997277% |  437.761509 | 0.08109183 |  710.364461 |  0.295263% |    False
+2064 |  37.334 |  6.797066% |  595.422977 | 0.11036536 |  966.800550 |  0.395202% |    False
+2065 |  37.874 |  9.052728% |  793.019001 | 0.15064223 | 1319.625967 |  0.530502% |    False
+2066 |  38.422 | 11.556539% | 1012.352860 | 0.20358880 | 1783.437870 |  0.705096% |    False
+
+B
+ Ano | Pico MW |      LOLP |     LOLE h |    EDNS MW |    EENS MWh | EENS norm. | Adequado
+-----+---------+-----------+------------+------------+-------------+------------+---------
+2026 |  21.633 | 0.000640% |   0.056031 | 0.00000196 |    0.017159 |  0.000013% |     True
+2027 |  21.906 | 0.000958% |   0.083946 | 0.00000405 |    0.035489 |  0.000027% |     True
+2028 |  22.235 | 0.001854% |   0.162409 | 0.00000842 |    0.073756 |  0.000055% |     True
+2029 |  22.573 | 0.004202% |   0.368128 | 0.00001893 |    0.165862 |  0.000122% |     True
+2030 |  22.912 | 0.010376% |   0.908951 | 0.00004428 |    0.387923 |  0.000280% |     True
+2031 |  23.243 | 0.018044% |   1.580633 | 0.00008854 |    0.775586 |  0.000550% |     True
+2032 |  23.580 | 0.037496% |   3.284668 | 0.00017883 |    1.566591 |  0.001092% |     True
+2033 |  23.921 | 0.080683% |   7.067816 | 0.00037181 |    3.257027 |  0.002233% |     True
+2034 |  24.267 | 0.131593% |  11.527539 | 0.00072113 |    6.317093 |  0.004260% |     True
+2035 |  24.618 | 0.250625% |  21.954766 | 0.00134882 |   11.815667 |  0.007836% |     True
+2036 |  24.974 | 0.000048% |   0.004203 | 0.00000027 |    0.002324 |  0.000002% |     True
+2037 |  25.335 | 0.000074% |   0.006523 | 0.00000048 |    0.004184 |  0.000003% |     True
+2038 |  25.701 | 0.000125% |   0.010980 | 0.00000082 |    0.007150 |  0.000005% |     True
+2039 |  26.073 | 0.000194% |   0.016952 | 0.00000137 |    0.011991 |  0.000007% |     True
+2040 |  26.450 | 0.000278% |   0.024343 | 0.00000221 |    0.019330 |  0.000012% |     True
+2041 |  26.833 | 0.000397% |   0.034754 | 0.00000342 |    0.029980 |  0.000018% |     True
+2042 |  27.221 | 0.000550% |   0.048207 | 0.00000514 |    0.045064 |  0.000027% |     True
+2043 |  27.615 | 0.000810% |   0.070957 | 0.00000761 |    0.066694 |  0.000039% |     True
+2044 |  28.014 | 0.001164% |   0.101985 | 0.00001128 |    0.098791 |  0.000056% |     True
+2045 |  28.419 | 0.001698% |   0.148724 | 0.00001668 |    0.146076 |  0.000082% |     True
+2046 |  28.830 | 0.002908% |   0.254730 | 0.00002550 |    0.223411 |  0.000123% |     True
+2047 |  29.247 | 0.004533% |   0.397082 | 0.00003978 |    0.348438 |  0.000189% |     True
+2048 |  29.670 | 0.007838% |   0.686581 | 0.00006377 |    0.558584 |  0.000298% |     True
+2049 |  30.099 | 0.013109% |   1.148391 | 0.00010724 |    0.939422 |  0.000493% |     True
+2050 |  30.535 | 0.021177% |   1.855127 | 0.00017773 |    1.556914 |  0.000804% |     True
+2051 |  30.976 | 0.034567% |   3.028044 | 0.00029421 |    2.577291 |  0.001309% |     True
+2052 |  31.424 | 0.051131% |   4.479065 | 0.00047755 |    4.183348 |  0.002089% |     True
+2053 |  31.879 | 0.074385% |   6.516116 | 0.00074503 |    6.526425 |  0.003205% |     True
+2054 |  32.340 | 0.102962% |   9.019507 | 0.00112979 |    9.896952 |  0.004780% |     True
+2055 |  32.808 | 0.145770% |  12.769487 | 0.00167767 |   14.696364 |  0.006981% |     True
+2056 |  33.282 | 0.204382% |  17.903838 | 0.00246505 |   21.593821 |  0.010087% |     True
+2057 |  33.764 | 0.298884% |  26.182236 | 0.00361265 |   31.646802 |  0.014539% |    False
+2058 |  34.252 | 0.432132% |  37.854729 | 0.00529782 |   46.408913 |  0.020968% |    False
+2059 |  34.747 | 0.718313% |  62.924198 | 0.00795357 |   69.673248 |  0.030958% |    False
+2060 |  35.250 | 1.071717% |  93.882419 | 0.01221991 |  107.046403 |  0.046778% |    False
+2061 |  35.760 | 1.730770% | 151.615410 | 0.01889866 |  165.552225 |  0.071147% |    False
+2062 |  36.277 | 2.551765% | 223.534650 | 0.02948241 |  258.265869 |  0.109154% |    False
+2063 |  36.802 | 3.640377% | 318.896983 | 0.04487522 |  393.106885 |  0.163395% |    False
+2064 |  37.334 | 5.095012% | 446.323074 | 0.06696312 |  586.596959 |  0.239785% |    False
+2065 |  37.874 | 7.033083% | 616.098074 | 0.09764420 |  855.363203 |  0.343864% |    False
+2066 |  38.422 | 9.386578% | 822.264212 | 0.14008548 | 1227.148819 |  0.485163% |    False
+
+Controle A
+ Ano | Pico MW |      LOLP |     LOLE h |    EDNS MW |    EENS MWh | EENS norm. | Adequado
+-----+---------+-----------+------------+------------+-------------+------------+---------
+2026 |  21.633 | 0.000640% |   0.056031 | 0.00000196 |    0.017159 |  0.000013% |     True
+2027 |  21.906 | 0.000958% |   0.083946 | 0.00000405 |    0.035489 |  0.000027% |     True
+2028 |  22.235 | 0.001854% |   0.162409 | 0.00000842 |    0.073756 |  0.000055% |     True
+2029 |  22.573 | 0.004202% |   0.368128 | 0.00001893 |    0.165862 |  0.000122% |     True
+2030 |  22.912 | 0.010376% |   0.908951 | 0.00004428 |    0.387923 |  0.000280% |     True
+2031 |  23.243 | 0.018044% |   1.580633 | 0.00008854 |    0.775586 |  0.000550% |     True
+2032 |  23.580 | 0.037496% |   3.284668 | 0.00017883 |    1.566591 |  0.001092% |     True
+2033 |  23.921 | 0.080683% |   7.067816 | 0.00037181 |    3.257027 |  0.002233% |     True
+2034 |  24.267 | 0.131593% |  11.527539 | 0.00072113 |    6.317093 |  0.004260% |     True
+2035 |  24.618 | 0.250625% |  21.954766 | 0.00134882 |   11.815667 |  0.007836% |     True
+2036 |  24.974 | 0.004683% |   0.410203 | 0.00002593 |    0.227184 |  0.000148% |     True
+2037 |  25.335 | 0.007241% |   0.634322 | 0.00004664 |    0.408604 |  0.000262% |     True
+2038 |  25.701 | 0.012166% |   1.065783 | 0.00007952 |    0.696554 |  0.000439% |     True
+2039 |  26.073 | 0.018650% |   1.633763 | 0.00013297 |    1.164845 |  0.000723% |     True
+2040 |  26.450 | 0.026359% |   2.309063 | 0.00021320 |    1.867641 |  0.001139% |     True
+2041 |  26.833 | 0.037095% |   3.249545 | 0.00032714 |    2.865703 |  0.001719% |     True
+2042 |  27.221 | 0.049087% |   4.300020 | 0.00048382 |    4.238271 |  0.002501% |     True
+2043 |  27.615 | 0.066056% |   5.786531 | 0.00069450 |    6.083848 |  0.003530% |     True
+2044 |  28.014 | 0.086764% |   7.600520 | 0.00097882 |    8.574465 |  0.004893% |     True
+2045 |  28.419 | 0.108681% |   9.520434 | 0.00134481 |   11.780545 |  0.006612% |     True
+2046 |  28.830 | 0.133859% |  11.726090 | 0.00180414 |   15.804268 |  0.008723% |     True
+2047 |  29.247 | 0.165201% |  14.471639 | 0.00237851 |   20.835726 |  0.011310% |     True
+2048 |  29.670 | 0.200385% |  17.553762 | 0.00308650 |   27.037772 |  0.014434% |     True
+2049 |  30.099 | 0.239260% |  20.959170 | 0.00394552 |   34.562785 |  0.018146% |     True
+2050 |  30.535 | 0.282457% |  24.743207 | 0.00498051 |   43.629231 |  0.022527% |    False
+2051 |  30.976 | 0.327840% |  28.718764 | 0.00619732 |   54.288486 |  0.027567% |    False
+2052 |  31.424 | 0.376962% |  33.021842 | 0.00762114 |   66.761203 |  0.033339% |    False
+2053 |  31.879 | 0.429660% |  37.638210 | 0.00927081 |   81.212316 |  0.039885% |    False
+2054 |  32.340 | 0.484096% |  42.406781 | 0.01115692 |   97.734649 |  0.047205% |    False
+2055 |  32.808 | 0.542013% |  47.480340 | 0.01330453 |  116.547718 |  0.055360% |    False
+2056 |  33.282 | 0.605929% |  53.079345 | 0.01574190 |  137.899004 |  0.064418% |    False
+2057 |  33.764 | 0.699504% |  61.276545 | 0.01855954 |  162.581530 |  0.074692% |    False
+2058 |  34.252 | 0.817612% |  71.622820 | 0.02189308 |  191.783414 |  0.086650% |    False
+2059 |  34.747 | 1.076355% |  94.288671 | 0.02611210 |  228.741985 |  0.101638% |    False
+2060 |  35.250 | 1.394870% | 122.190613 | 0.03180853 |  278.642761 |  0.121762% |    False
+2061 |  35.760 | 2.000076% | 175.206634 | 0.03972450 |  347.986586 |  0.149548% |    False
+2062 |  36.277 | 2.773242% | 242.935970 | 0.05132741 |  449.628128 |  0.190032% |    False
+2063 |  36.802 | 3.794904% | 332.433622 | 0.06748017 |  591.126313 |  0.245702% |    False
+2064 |  37.334 | 5.181176% | 453.871045 | 0.09001586 |  788.538927 |  0.322333% |    False
+2065 |  37.874 | 7.050215% | 617.598818 | 0.12081908 | 1058.375100 |  0.425477% |    False
+2066 |  38.422 | 9.333846% | 817.644874 | 0.16305398 | 1428.352885 |  0.564710% |    False
+
+Controle B
+ Ano | Pico MW |      LOLP |     LOLE h |    EDNS MW |    EENS MWh | EENS norm. | Adequado
+-----+---------+-----------+------------+------------+-------------+------------+---------
+2026 |  21.633 | 0.000640% |   0.056031 | 0.00000196 |    0.017159 |  0.000013% |     True
+2027 |  21.906 | 0.000958% |   0.083946 | 0.00000405 |    0.035489 |  0.000027% |     True
+2028 |  22.235 | 0.001854% |   0.162409 | 0.00000842 |    0.073756 |  0.000055% |     True
+2029 |  22.573 | 0.004202% |   0.368128 | 0.00001893 |    0.165862 |  0.000122% |     True
+2030 |  22.912 | 0.010376% |   0.908951 | 0.00004428 |    0.387923 |  0.000280% |     True
+2031 |  23.243 | 0.018044% |   1.580633 | 0.00008854 |    0.775586 |  0.000550% |     True
+2032 |  23.580 | 0.037496% |   3.284668 | 0.00017883 |    1.566591 |  0.001092% |     True
+2033 |  23.921 | 0.080683% |   7.067816 | 0.00037181 |    3.257027 |  0.002233% |     True
+2034 |  24.267 | 0.131593% |  11.527539 | 0.00072113 |    6.317093 |  0.004260% |     True
+2035 |  24.618 | 0.250625% |  21.954766 | 0.00134882 |   11.815667 |  0.007836% |     True
+2036 |  24.974 | 0.000048% |   0.004203 | 0.00000027 |    0.002324 |  0.000002% |     True
+2037 |  25.335 | 0.000074% |   0.006523 | 0.00000048 |    0.004184 |  0.000003% |     True
+2038 |  25.701 | 0.000125% |   0.010980 | 0.00000082 |    0.007150 |  0.000005% |     True
+2039 |  26.073 | 0.000194% |   0.016952 | 0.00000137 |    0.011991 |  0.000007% |     True
+2040 |  26.450 | 0.000278% |   0.024343 | 0.00000221 |    0.019330 |  0.000012% |     True
+2041 |  26.833 | 0.000397% |   0.034754 | 0.00000342 |    0.029980 |  0.000018% |     True
+2042 |  27.221 | 0.000550% |   0.048207 | 0.00000514 |    0.045064 |  0.000027% |     True
+2043 |  27.615 | 0.000810% |   0.070957 | 0.00000761 |    0.066694 |  0.000039% |     True
+2044 |  28.014 | 0.001164% |   0.101985 | 0.00001128 |    0.098791 |  0.000056% |     True
+2045 |  28.419 | 0.001698% |   0.148724 | 0.00001668 |    0.146076 |  0.000082% |     True
+2046 |  28.830 | 0.002908% |   0.254730 | 0.00002550 |    0.223411 |  0.000123% |     True
+2047 |  29.247 | 0.004533% |   0.397082 | 0.00003978 |    0.348438 |  0.000189% |     True
+2048 |  29.670 | 0.007838% |   0.686581 | 0.00006377 |    0.558584 |  0.000298% |     True
+2049 |  30.099 | 0.013109% |   1.148391 | 0.00010724 |    0.939422 |  0.000493% |     True
+2050 |  30.535 | 0.021177% |   1.855127 | 0.00017773 |    1.556914 |  0.000804% |     True
+2051 |  30.976 | 0.034567% |   3.028044 | 0.00029421 |    2.577291 |  0.001309% |     True
+2052 |  31.424 | 0.051131% |   4.479065 | 0.00047755 |    4.183348 |  0.002089% |     True
+2053 |  31.879 | 0.074385% |   6.516116 | 0.00074503 |    6.526425 |  0.003205% |     True
+2054 |  32.340 | 0.102962% |   9.019507 | 0.00112979 |    9.896952 |  0.004780% |     True
+2055 |  32.808 | 0.145770% |  12.769487 | 0.00167767 |   14.696364 |  0.006981% |     True
+2056 |  33.282 | 0.204382% |  17.903838 | 0.00246505 |   21.593821 |  0.010087% |     True
+2057 |  33.764 | 0.298884% |  26.182236 | 0.00361265 |   31.646802 |  0.014539% |    False
+2058 |  34.252 | 0.432132% |  37.854729 | 0.00529782 |   46.408913 |  0.020968% |    False
+2059 |  34.747 | 0.718313% |  62.924198 | 0.00795357 |   69.673248 |  0.030958% |    False
+2060 |  35.250 | 1.071717% |  93.882419 | 0.01221991 |  107.046403 |  0.046778% |    False
+2061 |  35.760 | 1.730770% | 151.615410 | 0.01889866 |  165.552225 |  0.071147% |    False
+2062 |  36.277 | 2.551765% | 223.534650 | 0.02948241 |  258.265869 |  0.109154% |    False
+2063 |  36.802 | 3.640377% | 318.896983 | 0.04487522 |  393.106885 |  0.163395% |    False
+2064 |  37.334 | 5.095012% | 446.323074 | 0.06696312 |  586.596959 |  0.239785% |    False
+2065 |  37.874 | 7.033083% | 616.098074 | 0.09764420 |  855.363203 |  0.343864% |    False
+2066 |  38.422 | 9.386578% | 822.264212 | 0.14008548 | 1227.148819 |  0.485163% |    False
+
+--- Auditoria do desempate de A: sem reselecao ---
+Codigo |    MW | Escolhido | Avaliacoes adequadas | Inadequacao
+-------+-------+-----------+----------------------+------------
+ ONS05 | 9.130 |      True |                   11 |        2051
+ ONS06 | 9.130 |     False |                   11 |        2058
+ ONS08 | 9.130 |     False |                   11 |        2058
+
+--- Sintese dos quatro experimentos (anos adequados desde a expansao) ---
+    Experimento | A anos | B anos | Ganho B
+----------------+--------+--------+--------
+RTS-96 catalogo |     10 |     11 |   10.0%
+RTS-96 controle |     10 |     11 |   10.0%
+  Tefe catalogo |     15 |     21 |   40.0%
+  Tefe controle |     14 |     21 |   50.0%
+Controle: mesma potencia adicional e FOR individual; catalogo: diferencas de potencia e FOR. Desempates ONS06/ONS08 superam B; nao ha superioridade universal de LOLE.
+Limites academicos: LOLE <=24 h/ano e EENS/energia <=5%; uma expansao. NH1, falhas independentes, sem manutencao programada, rede, combustivel, custos ou hibridizacao. Curva sintetica e analogia nao validam operacao real de Tefe.
+[EXECUCAO CONCLUIDA] 11 — Consolidacao de todos os resultados e auditoria dos empates
+
+==============================================================================
+12 — Regressao automatizada do projeto
+126 testes esperados, incluindo regressao de Tefe; nao equivale a validacao empirica local.
+==============================================================================
+Comando: python -m pytest -q -rs
+........................................................................ [ 57%]
+......................................................                   [100%]
+126 passed in 2.70s
+[EXECUCAO CONCLUIDA] 12 — Regressao automatizada do projeto
+
+DEMONSTRACAO CONCLUIDA. Os resultados originais foram preservados.
+Log e arquivos reproduzidos: F:\UFG\Confiabilidade\ultimo trabalho\Confiabilidade_Etapa_17\resultados\demonstracao\20261129_143921_906253
